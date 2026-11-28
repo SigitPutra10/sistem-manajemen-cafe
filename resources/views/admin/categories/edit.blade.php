@@ -1,0 +1,62 @@
+@extends('layouts.app')
+
+@section('title', 'Edit Kategori — CaféNusa')
+@section('header', 'Edit Kategori')
+@section('subheader', 'Perbarui informasi kategori menu CaféNusa.')
+
+@section('header_action')
+    <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary d-flex align-items-center gap-2 rounded-3">
+        <i class="bi bi-arrow-left"></i>
+        <span>Kembali</span>
+    </a>
+@endsection
+
+@section('content')
+    <div class="row">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card-cafe p-4">
+                <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold small text-dark">
+                            Nama Kategori <span class="text-danger">*</span>
+                        </label>
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               class="form-control @error('name') is-invalid @enderror"
+                               value="{{ old('name', $category->name) }}"
+                               required
+                               autofocus>
+                        @error('name')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold small text-dark">
+                            Deskripsi Singkat
+                        </label>
+                        <textarea id="description"
+                                  name="description"
+                                  class="form-control @error('description') is-invalid @enderror"
+                                  rows="3"
+                                  placeholder="Keterangan singkat jenis produk dalam kategori ini (opsional)...">{{ old('description', $category->description) }}</textarea>
+                        @error('description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ route('admin.categories.index') }}" class="btn btn-light px-4">Batal</a>
+                        <button type="submit" class="btn btn-cafe px-4">
+                            <i class="bi bi-check-lg me-1"></i> Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection

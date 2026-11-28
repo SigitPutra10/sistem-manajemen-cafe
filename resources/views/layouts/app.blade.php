@@ -145,22 +145,24 @@
                         <i class="bi bi-bar-chart-fill"></i>
                         <span>Dashboard & Siklus</span>
                     </a>
-                    {{-- Menu Nabila, Husain, & Sigit akan diaktifkan saat PR di-merge --}}
-                    <a href="#" class="nav-link-cafe disabled">
+                    <a href="{{ route('admin.categories.index') }}"
+                        class="nav-link-cafe {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                         <i class="bi bi-tags"></i>
-                        <span>Kategori (Nabila)</span>
+                        <span>Kategori Menu</span>
                     </a>
                     <a href="#" class="nav-link-cafe disabled">
                         <i class="bi bi-cup-straw"></i>
                         <span>Manajemen Menu (Nabila)</span>
                     </a>
-                    <a href="#" class="nav-link-cafe disabled">
-                        <i class="bi bi-people"></i>
-                        <span>Akun Kasir (Husain)</span>
+                    <a href="{{ route('admin.users.index') }}"
+                        class="nav-link-cafe {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                         <i class="bi bi-people"></i>
+                         <span>Akun Kasir</span>
                     </a>
-                    <a href="#" class="nav-link-cafe disabled">
+                    <a href="{{ route('admin.reports.index') }}"
+                    class="nav-link-cafe {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
                         <i class="bi bi-file-earmark-arrow-down"></i>
-                        <span>Laporan & Export (Sigit)</span>
+                        <span>Laporan & Export</span>
                     </a>
                 @endif
 
@@ -168,13 +170,13 @@
                     <i class="bi bi-shop"></i>
                     <span>Beranda Kasir</span>
                 </a>
-                <a href="#" class="nav-link-cafe disabled">
+                <a href="{{ route('kasir.pos') }}" class="nav-link-cafe {{ request()->routeIs('kasir.pos', 'kasir.struk') ? 'active' : '' }}">
                     <i class="bi bi-receipt"></i>
-                    <span>POS Transaksi (Raffi)</span>
+                    <span>POS Transaksi</span>
                 </a>
-                <a href="#" class="nav-link-cafe disabled">
+                <a href="{{ route('kasir.antrean') }}" class="nav-link-cafe {{ request()->routeIs('kasir.antrean') ? 'active' : '' }}">
                     <i class="bi bi-clock-history"></i>
-                    <span>Antrean Pesanan (Raffi)</span>
+                    <span>Antrean Pesanan</span>
                 </a>
             </div>
 
