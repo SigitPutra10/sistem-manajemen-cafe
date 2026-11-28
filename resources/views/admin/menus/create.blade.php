@@ -1,46 +1,29 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Menu Baru</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .card-cafe {
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            border: 1px solid #ececec;
-        }
-        .btn-cafe {
-            background-color: #6f4e37;
-            color: #fff;
-            border: none;
-        }
-        .btn-cafe:hover {
-            background-color: #573c28;
-            color: #fff;
-        }
-    </style>
-</head>
-<body class="bg-light">
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="mb-0">Tambah Menu Baru</h4>
-        <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary">Kembali</a>
-    </div>
+@extends('layouts.app')
 
-    <div class="card card-cafe p-4">
+@section('title', 'Tambah Menu Baru — CaféNusa.')
+@section('header', 'Tambah Menu Baru')
+@section('subheader', 'Tambahkan sajian minuman atau makanan baru ke dalam katalog CaféNusa.')
+
+@section('header_action')
+    <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3">
+        <i class="bi bi-arrow-left me-1"></i> Kembali
+    </a>
+@endsection
+
+@section('content')
+    <div class="card-cafe p-4">
         <form action="{{ route('admin.menus.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-3">
-                <label for="name" class="form-label">Nama Menu</label>
+                <label for="name" class="form-label small fw-semibold text-muted">Nama Menu</label>
                 <input
                     type="text"
                     id="name"
                     name="name"
                     value="{{ old('name') }}"
-                    class="form-control @error('name') is-invalid @enderror"
+                    class="form-control rounded-3 @error('name') is-invalid @enderror"
+                    placeholder="Contoh: Kopi Susu Gula Aren"
                     required
                 >
                 @error('name')
@@ -49,11 +32,11 @@
             </div>
 
             <div class="mb-3">
-                <label for="category_id" class="form-label">Kategori</label>
+                <label for="category_id" class="form-label small fw-semibold text-muted">Kategori</label>
                 <select
                     id="category_id"
                     name="category_id"
-                    class="form-select @error('category_id') is-invalid @enderror"
+                    class="form-select rounded-3 @error('category_id') is-invalid @enderror"
                     required
                 >
                     <option value="">-- Pilih Kategori --</option>
@@ -70,7 +53,7 @@
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label for="price" class="form-label">Harga (Rp)</label>
+                    <label for="price" class="form-label small fw-semibold text-muted">Harga (Rp)</label>
                     <input
                         type="number"
                         id="price"
@@ -78,7 +61,8 @@
                         value="{{ old('price') }}"
                         min="0"
                         step="100"
-                        class="form-control @error('price') is-invalid @enderror"
+                        class="form-control rounded-3 @error('price') is-invalid @enderror"
+                        placeholder="Contoh: 18000"
                         required
                     >
                     @error('price')
@@ -87,14 +71,14 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label for="stock" class="form-label">Stok</label>
+                    <label for="stock" class="form-label small fw-semibold text-muted">Stok Awal</label>
                     <input
                         type="number"
                         id="stock"
                         name="stock"
                         value="{{ old('stock', 0) }}"
                         min="0"
-                        class="form-control @error('stock') is-invalid @enderror"
+                        class="form-control rounded-3 @error('stock') is-invalid @enderror"
                         required
                     >
                     @error('stock')
@@ -104,12 +88,13 @@
             </div>
 
             <div class="mb-3">
-                <label for="description" class="form-label">Deskripsi</label>
+                <label for="description" class="form-label small fw-semibold text-muted">Deskripsi</label>
                 <textarea
                     id="description"
                     name="description"
                     rows="3"
-                    class="form-control @error('description') is-invalid @enderror"
+                    class="form-control rounded-3 @error('description') is-invalid @enderror"
+                    placeholder="Keterangan singkat komposisi atau rasa menu..."
                 >{{ old('description') }}</textarea>
                 @error('description')
                     <div class="invalid-feedback">{{ $message }}</div>
@@ -117,13 +102,13 @@
             </div>
 
             <div class="mb-3">
-                <label for="image" class="form-label">Foto Menu (JPG, JPEG, PNG, WEBP — maks. 2MB)</label>
+                <label for="image" class="form-label small fw-semibold text-muted">Foto Menu (JPG, JPEG, PNG, WEBP — maks. 2MB)</label>
                 <input
                     type="file"
                     id="image"
                     name="image"
                     accept="image/jpg,image/jpeg,image/png,image/webp"
-                    class="form-control @error('image') is-invalid @enderror"
+                    class="form-control rounded-3 @error('image') is-invalid @enderror"
                     onchange="previewCreateImage(event)"
                 >
                 @error('image')
@@ -135,7 +120,7 @@
                         id="createImagePreview"
                         src="#"
                         alt="Preview Foto"
-                        class="rounded d-none"
+                        class="rounded-3 border d-none"
                         style="width: 120px; height: 120px; object-fit: cover;"
                     >
                 </div>
@@ -155,12 +140,13 @@
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-cafe">Simpan Menu</button>
-                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary">Batal</a>
+                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3">Batal</a>
             </div>
         </form>
     </div>
-</div>
+@endsection
 
+@push('scripts')
 <script>
 function previewCreateImage(event) {
     const file = event.target.files[0];
@@ -174,6 +160,4 @@ function previewCreateImage(event) {
     preview.classList.remove('d-none');
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endpush

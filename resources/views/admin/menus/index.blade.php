@@ -1,80 +1,61 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Menu</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .card-cafe {
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            border: 1px solid #ececec;
-        }
-        .btn-cafe {
-            background-color: #6f4e37;
-            color: #fff;
-            border: none;
-        }
-        .btn-cafe:hover {
-            background-color: #573c28;
-            color: #fff;
-        }
-        .table-cafe th {
-            background-color: #f8f5f2;
-        }
-    </style>
-</head>
-<body class="bg-light">
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h4 class="mb-0">Manajemen Menu</h4>
-            <small class="text-muted">Kelola daftar menu, stok, status ketersediaan, dan foto produk.</small>
-        </div>
-        <a href="{{ route('admin.menus.create') }}" class="btn btn-cafe">
-            + Tambah Menu Baru
-        </a>
-    </div>
+@extends('layouts.app')
 
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
+@section('title', 'Manajemen Menu — CaféNusa.')
+@section('header', 'Manajemen Menu')
+@section('subheader', 'Kelola daftar menu, stok, status ketersediaan, dan foto produk.')
 
+@section('header_action')
+    <a href="{{ route('admin.menus.create') }}" class="btn btn-cafe shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i> Tambah Menu Baru
+    </a>
+@endsection
+
+@section('content')
     <div class="row g-3 mb-4">
         <div class="col-md-6">
-            <div class="card card-cafe p-3">
-                <div class="text-muted small">Total Menu Terdaftar</div>
-                <div class="fs-3 fw-bold">{{ $totalMenus }}</div>
+            <div class="card-cafe p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-uppercase text-muted fw-semibold" style="font-size: 0.72rem;">Total Menu Terdaftar</small>
+                        <div class="fs-3 fw-bold text-dark mt-1">{{ $totalMenus }}</div>
+                    </div>
+                    <div class="icon-badge-amber">
+                        <i class="bi bi-cup-straw fs-4"></i>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-md-6">
-            <div class="card card-cafe p-3">
-                <div class="text-muted small">Menu Aktif / Tersedia</div>
-                <div class="fs-3 fw-bold">{{ $activeMenus }}</div>
+            <div class="card-cafe p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-uppercase text-muted fw-semibold" style="font-size: 0.72rem;">Menu Aktif / Tersedia</small>
+                        <div class="fs-3 fw-bold text-dark mt-1">{{ $activeMenus }}</div>
+                    </div>
+                    <div class="icon-badge-green">
+                        <i class="bi bi-check-circle fs-4"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="card card-cafe p-3 mb-4">
-        <form action="{{ route('admin.menus.index') }}" method="GET" class="row g-2 align-items-end">
+    <div class="card-cafe p-4 mb-4">
+        <form action="{{ route('admin.menus.index') }}" method="GET" class="row g-3 align-items-end">
             <div class="col-md-6">
-                <label for="search" class="form-label">Cari Menu</label>
+                <label for="search" class="form-label small fw-semibold text-muted">Cari Menu</label>
                 <input
                     type="text"
                     id="search"
                     name="search"
                     value="{{ request('search') }}"
-                    class="form-control"
+                    class="form-control rounded-3"
                     placeholder="Cari nama atau deskripsi menu..."
                 >
             </div>
             <div class="col-md-4">
-                <label for="category_id" class="form-label">Kategori</label>
-                <select id="category_id" name="category_id" class="form-select">
+                <label for="category_id" class="form-label small fw-semibold text-muted">Kategori</label>
+                <select id="category_id" name="category_id" class="form-select rounded-3">
                     <option value="">Semua Kategori</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" @selected(request('category_id') == $category->id)>
@@ -85,17 +66,17 @@
             </div>
             <div class="col-md-2 d-flex gap-2">
                 <button type="submit" class="btn btn-cafe w-100">Filter</button>
-                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary">Reset</a>
+                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3">Reset</a>
             </div>
         </form>
     </div>
 
-    <div class="card card-cafe p-3">
+    <div class="card-cafe p-4">
         <div class="table-responsive">
             <table class="table table-cafe align-middle mb-0">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>No</th>
                         <th>Foto</th>
                         <th>Menu</th>
                         <th>Kategori</th>
@@ -114,7 +95,7 @@
                                     <img
                                         src="{{ asset('storage/' . $menu->image) }}"
                                         alt="{{ $menu->name }}"
-                                        class="rounded"
+                                        class="rounded-3 border"
                                         style="width: 56px; height: 56px; object-fit: cover;"
                                     >
                                 @else
@@ -122,13 +103,17 @@
                                 @endif
                             </td>
                             <td>
-                                <div class="fw-semibold">{{ $menu->name }}</div>
+                                <div class="fw-semibold text-dark">{{ $menu->name }}</div>
                                 @if ($menu->description)
                                     <div class="text-muted small">{{ \Illuminate\Support\Str::limit($menu->description, 60) }}</div>
                                 @endif
                             </td>
-                            <td>{{ $menu->category->name ?? '-' }}</td>
-                            <td>Rp {{ number_format($menu->price, 0, ',', '.') }}</td>
+                            <td>
+                                <span class="badge rounded-pill" style="background-color: #FEF3C7; color: #92400E;">
+                                    {{ $menu->category->name ?? '-' }}
+                                </span>
+                            </td>
+                            <td class="fw-semibold">Rp {{ number_format($menu->price, 0, ',', '.') }}</td>
                             <td>{{ $menu->stock }}</td>
                             <td>
                                 <form action="{{ route('admin.menus.toggle-availability', $menu) }}" method="POST" class="d-inline">
@@ -136,14 +121,16 @@
                                     @method('PATCH')
                                     <button
                                         type="submit"
-                                        class="btn btn-sm {{ $menu->is_available ? 'btn-success' : 'btn-secondary' }}"
+                                        class="btn btn-sm rounded-pill px-3 {{ $menu->is_available ? 'btn-success' : 'btn-secondary' }}"
                                     >
                                         {{ $menu->is_available ? 'Tersedia' : 'Habis' }}
                                     </button>
                                 </form>
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('admin.menus.edit', $menu) }}" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="{{ route('admin.menus.edit', $menu) }}" class="btn btn-sm btn-outline-warning rounded-3" title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
                                 <form
                                     action="{{ route('admin.menus.destroy', $menu) }}"
                                     method="POST"
@@ -152,7 +139,9 @@
                                 >
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-3" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -169,8 +158,4 @@
             {{ $menus->links() }}
         </div>
     </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection

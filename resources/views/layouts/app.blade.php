@@ -150,9 +150,10 @@
                         <i class="bi bi-tags"></i>
                         <span>Kategori Menu</span>
                     </a>
-                    <a href="#" class="nav-link-cafe disabled">
+                    <a href="{{ route('admin.menus.index') }}"
+                    class="nav-link-cafe {{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
                         <i class="bi bi-cup-straw"></i>
-                        <span>Manajemen Menu (Nabila)</span>
+                        <span>Manajemen Menu</span>
                     </a>
                     <a href="{{ route('admin.users.index') }}"
                         class="nav-link-cafe {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
