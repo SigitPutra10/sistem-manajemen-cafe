@@ -3,9 +3,10 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ReportController;
 use App\Models\Category;
 use App\Models\Menu;
 use Illuminate\Support\Facades\Auth;
@@ -65,9 +66,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
             ->name('categories.destroy');
 
-        // Nabila: menus
-        
-        // Sigit: route export/import
+        // Manajemen Menu (Nabila)
+        Route::resource('menus', MenuController::class);
+        Route::patch('menus/{menu}/toggle-availability', [MenuController::class, 'toggleAvailability'])
+            ->name('menus.toggle-availability');
+
+        // Laporan & Export PDF/Excel (Sigit)
         Route::get('/reports', [ReportController::class, 'index'])
             ->name('reports.index');
         Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])
