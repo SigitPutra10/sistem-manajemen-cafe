@@ -159,9 +159,10 @@
                          <i class="bi bi-people"></i>
                          <span>Akun Kasir</span>
                     </a>
-                    <a href="#" class="nav-link-cafe disabled">
+                    <a href="{{ route('admin.reports.index') }}"
+                    class="nav-link-cafe {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
                         <i class="bi bi-file-earmark-arrow-down"></i>
-                        <span>Laporan & Export (Sigit)</span>
+                        <span>Laporan & Export</span>
                     </a>
                 @endif
 
