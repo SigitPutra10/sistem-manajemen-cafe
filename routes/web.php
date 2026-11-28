@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ReportController;
 use App\Models\Category;
 use App\Models\Menu;
 use Illuminate\Support\Facades\Auth;
@@ -65,7 +66,14 @@ Route::middleware('auth')->group(function () {
             ->name('categories.destroy');
 
         // Nabila: menus
+        
         // Sigit: route export/import
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports.index');
+        Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])
+            ->name('reports.pdf');
+        Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])
+            ->name('reports.excel');
     });
 
     // Area Khusus Kasir (Admin juga boleh akses jika perlu)
