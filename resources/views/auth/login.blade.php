@@ -75,7 +75,7 @@
         </div>
     @endif
 
-    <form action="{{ route('login.post') }}" method="POST">
+    <form action="{{ route('login.post') }}" method="POST" autocomplete="off">
         @csrf
         <div class="mb-3">
             <label class="form-label small fw-semibold text-secondary">Email Akun</label>
@@ -93,6 +93,11 @@
         <div>Admin: <code>admin@cafe.com</code></div>
         <div>Kasir: <code>kasir@cafe.com</code></div>
     </div>
+    <div class="text-center mt-3 pt-3 border-top">
+    <a href="{{ route('home') }}" class="text-decoration-none small fw-semibold" style="color: #D97706;">
+        <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Utama CaféNusa
+    </a>
+</div>
 </div>
 </body>
 </html>

@@ -4,17 +4,21 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
+use App\Models\Category;
+use App\Models\Menu;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (Auth::check()) {
-        return Auth::user()->role === 'admin'
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('kasir.dashboard');
-    }
-    return redirect()->route('login');
-});
+    $categories = Category::withCount('menus')->get();
+    $menus = Menu::with('category')
+        ->where('is_available', true)
+        ->latest()
+        ->take(8)
+        ->get();
+
+    return view('welcome', compact('categories', 'menus'));
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
