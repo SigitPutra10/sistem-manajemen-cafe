@@ -15,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);
+
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo(function () {
+            return auth()->user()?->role === 'admin'
+                ? '/admin/dashboard'
+                : '/kasir/dashboard';
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

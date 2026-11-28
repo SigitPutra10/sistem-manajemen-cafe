@@ -145,10 +145,10 @@
                         <i class="bi bi-bar-chart-fill"></i>
                         <span>Dashboard & Siklus</span>
                     </a>
-                    {{-- Menu Nabila, Husain, & Sigit akan diaktifkan saat PR di-merge --}}
-                    <a href="#" class="nav-link-cafe disabled">
+                    <a href="{{ route('admin.categories.index') }}"
+                        class="nav-link-cafe {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                         <i class="bi bi-tags"></i>
-                        <span>Kategori (Nabila)</span>
+                        <span>Kategori Menu</span>
                     </a>
                     <a href="#" class="nav-link-cafe disabled">
                         <i class="bi bi-cup-straw"></i>
@@ -157,7 +157,7 @@
                     <a href="{{ route('admin.users.index') }}"
                         class="nav-link-cafe {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                          <i class="bi bi-people"></i>
-                         <span>Akun Kasir (Raffi)</span>
+                         <span>Akun Kasir</span>
                     </a>
                     <a href="#" class="nav-link-cafe disabled">
                         <i class="bi bi-file-earmark-arrow-down"></i>
