@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -66,6 +67,10 @@ Route::middleware('auth')->group(function () {
     // Area Khusus Kasir (Admin juga boleh akses jika perlu)
     Route::middleware('role:kasir,admin')->prefix('kasir')->name('kasir.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'kasir'])->name('dashboard');
-        // Husain akan menambahkan route pos, struk, & antrean di sini
+        Route::get('/pos', [TransactionController::class, 'pos'])->name('pos');
+        Route::post('/pos', [TransactionController::class, 'store'])->name('store');
+        Route::get('/struk/{id}', [TransactionController::class, 'struk'])->name('struk');
+        Route::get('/antrean', [TransactionController::class, 'antrean'])->name('antrean');
+        Route::patch('/antrean/{id}/selesai', [TransactionController::class, 'selesai'])->name('selesai');
     });
 });

@@ -169,13 +169,13 @@
                     <i class="bi bi-shop"></i>
                     <span>Beranda Kasir</span>
                 </a>
-                <a href="#" class="nav-link-cafe disabled">
+                <a href="{{ route('kasir.pos') }}" class="nav-link-cafe {{ request()->routeIs('kasir.pos', 'kasir.struk') ? 'active' : '' }}">
                     <i class="bi bi-receipt"></i>
-                    <span>POS Transaksi (Husain)</span>
+                    <span>POS Transaksi</span>
                 </a>
-                <a href="#" class="nav-link-cafe disabled">
+                <a href="{{ route('kasir.antrean') }}" class="nav-link-cafe {{ request()->routeIs('kasir.antrean') ? 'active' : '' }}">
                     <i class="bi bi-clock-history"></i>
-                    <span>Antrean Pesanan (Husain)</span>
+                    <span>Antrean Pesanan</span>
                 </a>
             </div>
 
