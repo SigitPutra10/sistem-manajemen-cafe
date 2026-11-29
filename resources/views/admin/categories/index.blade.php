@@ -56,10 +56,10 @@
             <form id="filterCategoryForm" action="{{ route('admin.categories.index') }}" method="GET" class="d-flex gap-2" style="max-width: 320px; width: 100%;">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" class="form-control border-start-0" placeholder="Cari nama kategori..." value="{{ $search }}">
-                    @if($search)
-                        <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary" title="Reset"><i class="bi bi-x-lg"></i></a>
-                    @endif
+                    <input type="text" id="categorySearchInput" name="search" class="form-control border-start-0" placeholder="Cari nama kategori..." value="{{ $search ?? '' }}" autocomplete="off">
+                    <button type="button" id="resetCategorySearch" class="btn btn-outline-secondary {{ empty($search) ? 'd-none' : '' }}" title="Reset">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
             </form>
         </div>
@@ -77,8 +77,8 @@
                 </thead>
                 <tbody>
                     @forelse($categories as $index => $category)
-                        <tr>
-                            <td class="fw-medium text-muted">{{ $index + 1 }}</td>
+                        <tr class="category-row" data-search="{{ strtolower(trim($category->name . ' ' . ($category->description ?? ''))) }}">
+                            <td class="fw-medium text-muted row-number">{{ $index + 1 }}</td>
                             <td class="fw-semibold text-dark">{{ $category->name }}</td>
                             <td class="text-muted">{{ $category->description ?: '-' }}</td>
                             <td class="text-center">
@@ -110,6 +110,14 @@
                             </td>
                         </tr>
                     @endforelse
+                    @if($categories->isNotEmpty())
+                        <tr id="categoryEmptyRow" class="d-none">
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                Tidak ada data kategori yang sesuai dengan pencarian.
+                            </td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
         </div>
@@ -119,22 +127,56 @@
 @push('scripts')
 <script>
     const categoryForm = document.getElementById('filterCategoryForm');
+    const searchInput = document.getElementById('categorySearchInput');
+    const resetBtn = document.getElementById('resetCategorySearch');
+    const categoryRows = document.querySelectorAll('tr.category-row');
+    const categoryEmptyRow = document.getElementById('categoryEmptyRow');
+
     if (categoryForm) {
-        let typingTimer;
-        const searchInput = categoryForm.querySelector('input[name="search"]');
+        categoryForm.addEventListener('submit', (e) => e.preventDefault());
+    }
 
-        if (searchInput) {
-            if (searchInput.value) {
-                searchInput.focus();
-                const len = searchInput.value.length;
-                searchInput.setSelectionRange(len, len);
+    function filterCategories() {
+        const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        let visibleCount = 0;
+
+        categoryRows.forEach((row) => {
+            const searchValue = row.dataset.search || '';
+            const match = !keyword || searchValue.includes(keyword);
+            row.classList.toggle('d-none', !match);
+
+            if (match) {
+                visibleCount++;
+                const numberCell = row.querySelector('.row-number');
+                if (numberCell) {
+                    numberCell.textContent = visibleCount;
+                }
             }
+        });
 
-            searchInput.addEventListener('input', () => {
-                clearTimeout(typingTimer);
-                typingTimer = setTimeout(() => categoryForm.submit(), 500);
-            });
+        if (categoryEmptyRow) {
+            categoryEmptyRow.classList.toggle('d-none', visibleCount > 0);
         }
+
+        if (resetBtn && searchInput) {
+            resetBtn.classList.toggle('d-none', searchInput.value.trim() === '');
+        }
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', filterCategories);
+
+        if (searchInput.value.trim() !== '') {
+            filterCategories();
+        }
+    }
+
+    if (resetBtn && searchInput) {
+        resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            filterCategories();
+            searchInput.focus();
+        });
     }
 </script>
 @endpush

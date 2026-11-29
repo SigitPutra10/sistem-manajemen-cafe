@@ -51,6 +51,7 @@
                     value="{{ request('search') }}"
                     class="form-control rounded-3"
                     placeholder="Cari nama menu..."
+                    autocomplete="off"
                 >
             </div>
             <div class="col-md-4">
@@ -65,7 +66,7 @@
                 </select>
             </div>
             <div class="col-md-1">
-                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3 w-100">Reset</a>
+                <button type="button" id="resetMenuFilter" class="btn btn-outline-secondary rounded-3 w-100">Reset</button>
             </div>
         </form>
     </div>
@@ -87,8 +88,10 @@
                 </thead>
                 <tbody>
                     @forelse ($menus as $index => $menu)
-                        <tr>
-                            <td>{{ $menus->firstItem() + $index }}</td>
+                        <tr class="menu-row"
+                            data-search="{{ strtolower(trim($menu->name . ' ' . ($menu->description ?? ''))) }}"
+                            data-category="{{ $menu->category_id }}">
+                            <td class="row-number">{{ $index + 1 }}</td>
                             <td>
                                 @if ($menu->image)
                                     <img
@@ -149,12 +152,13 @@
                             <td colspan="8" class="text-center text-muted py-4">Belum ada data menu.</td>
                         </tr>
                     @endforelse
+                    @if ($menus->isNotEmpty())
+                        <tr id="menuEmptyRow" class="d-none">
+                            <td colspan="8" class="text-center text-muted py-4">Tidak ada data menu yang sesuai dengan filter.</td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
-        </div>
-
-        <div class="mt-3">
-            {{ $menus->links() }}
         </div>
     </div>
 @endsection
@@ -162,27 +166,63 @@
 @push('scripts')
 <script>
     const menuForm = document.getElementById('filterMenuForm');
+    const searchInput = document.getElementById('search');
+    const categorySelect = document.getElementById('category_id');
+    const resetMenuBtn = document.getElementById('resetMenuFilter');
+    const menuRows = document.querySelectorAll('tr.menu-row');
+    const menuEmptyRow = document.getElementById('menuEmptyRow');
+
     if (menuForm) {
-        let typingTimer;
-        const searchInput = menuForm.querySelector('input[name="search"]');
-        const categorySelect = menuForm.querySelector('select[name="category_id"]');
+        menuForm.addEventListener('submit', (e) => e.preventDefault());
+    }
 
-        if (searchInput) {
-            if (searchInput.value) {
-                searchInput.focus();
-                const len = searchInput.value.length;
-                searchInput.setSelectionRange(len, len);
+    function filterMenus() {
+        const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const categoryId = categorySelect ? categorySelect.value : '';
+        let visibleCount = 0;
+
+        menuRows.forEach((row) => {
+            const searchValue = row.dataset.search || '';
+            const rowCategory = row.dataset.category || '';
+            const matchSearch = !keyword || searchValue.includes(keyword);
+            const matchCategory = !categoryId || rowCategory === categoryId;
+            const match = matchSearch && matchCategory;
+
+            row.classList.toggle('d-none', !match);
+
+            if (match) {
+                visibleCount++;
+                const numberCell = row.querySelector('.row-number');
+                if (numberCell) {
+                    numberCell.textContent = visibleCount;
+                }
             }
+        });
 
-            searchInput.addEventListener('input', () => {
-                clearTimeout(typingTimer);
-                typingTimer = setTimeout(() => menuForm.submit(), 500);
-            });
+        if (menuEmptyRow) {
+            menuEmptyRow.classList.toggle('d-none', visibleCount > 0);
         }
+    }
 
-        if (categorySelect) {
-            categorySelect.addEventListener('change', () => menuForm.submit());
-        }
+    if (searchInput) {
+        searchInput.addEventListener('input', filterMenus);
+    }
+
+    if (categorySelect) {
+        categorySelect.addEventListener('change', filterMenus);
+    }
+
+    if (resetMenuBtn) {
+        resetMenuBtn.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (categorySelect) categorySelect.value = '';
+            filterMenus();
+            if (searchInput) searchInput.focus();
+        });
+    }
+
+    if ((searchInput && searchInput.value.trim() !== '') || (categorySelect && categorySelect.value !== '')) {
+        filterMenus();
     }
 </script>
 @endpush
