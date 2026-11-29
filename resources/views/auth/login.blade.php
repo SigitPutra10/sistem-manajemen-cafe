@@ -88,11 +88,11 @@
         <button type="submit" class="btn btn-cafe w-100">Masuk ke Sistem</button>
     </form>
 
-    <div class="mt-4 pt-3 border-top small text-muted">
+    {{-- <div class="mt-4 pt-3 border-top small text-muted">
         <div class="fw-semibold text-dark mb-1">Akun Demo Tim:</div>
         <div>Admin: <code>admin@cafe.com</code></div>
         <div>Kasir: <code>kasir@cafe.com</code></div>
-    </div>
+    </div> --}}
     <div class="text-center mt-3 pt-3 border-top">
     <a href="{{ route('home') }}" class="text-decoration-none small fw-semibold" style="color: #D97706;">
         <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Utama CaféNusa
