@@ -15,10 +15,22 @@
 @section('content')
 <style>
     @media print {
-        .sidebar, .no-print, .alert, main > div:first-child { display: none !important; }
-        body { background: #FFF !important; }
-        main { width: 100% !important; margin: 0 !important; padding: 0 !important; }
-        .struk-card { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+        @page { margin: 0; }
+        body * { visibility: hidden !important; }
+        .struk-card, .struk-card * { visibility: visible !important; }
+        .struk-card {
+            position: fixed !important;
+            left: 50% !important;
+            top: 15mm !important;
+            transform: translateX(-50%) !important;
+            width: 360px !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+        }
+        body {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
     }
 </style>
 
