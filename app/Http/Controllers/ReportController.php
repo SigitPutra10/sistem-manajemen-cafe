@@ -30,7 +30,9 @@ class ReportController extends Controller
 
     public function index(Request $request)
     {
-        $transactions = $this->getFilteredTransactions($request);
+        $transactions = Transaction::with(['user', 'details.menu'])
+            ->latest()
+            ->get();
 
         $totalOmzet = $transactions->sum('total_amount');
         $totalTransaksi = $transactions->count();

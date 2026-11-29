@@ -11,18 +11,7 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Menu::with('category')->latest();
-
-        if ($request->filled('search')) {
-            $search = $request->string('search')->trim();
-            $query->where('name', 'like', "%{$search}%");
-        }
-
-        if ($request->filled('category_id')) {
-            $query->where('category_id', $request->integer('category_id'));
-        }
-
-        $menus = $query->paginate(10)->withQueryString();
+        $menus = Menu::with('category')->latest()->get();
         $categories = Category::orderBy('name')->get();
 
         $totalMenus = Menu::count();
