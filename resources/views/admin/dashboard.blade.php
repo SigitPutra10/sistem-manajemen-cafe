@@ -135,7 +135,7 @@
                 @empty
                     <tr>
                         <td colspan="7" class="text-center text-muted py-5">
-                            Belum ada transaksi terdaftar. Modul POS Kasir sedang disiapkan di branch <strong>raffi</strong>.
+                            Belum ada transaksi terdaftar saat ini.
                         </td>
                     </tr>
                 @endforelse
