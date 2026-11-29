@@ -41,8 +41,8 @@
     </div>
 
     <div class="card-cafe p-4 mb-4">
-        <form action="{{ route('admin.menus.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-6">
+        <form id="filterMenuForm" action="{{ route('admin.menus.index') }}" method="GET" class="row g-3 align-items-end">
+            <div class="col-md-7">
                 <label for="search" class="form-label small fw-semibold text-muted">Cari Menu</label>
                 <input
                     type="text"
@@ -50,7 +50,7 @@
                     name="search"
                     value="{{ request('search') }}"
                     class="form-control rounded-3"
-                    placeholder="Cari nama atau deskripsi menu..."
+                    placeholder="Cari nama menu..."
                 >
             </div>
             <div class="col-md-4">
@@ -64,9 +64,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-cafe w-100">Filter</button>
-                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3">Reset</a>
+            <div class="col-md-1">
+                <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary rounded-3 w-100">Reset</a>
             </div>
         </form>
     </div>
@@ -159,3 +158,31 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    const menuForm = document.getElementById('filterMenuForm');
+    if (menuForm) {
+        let typingTimer;
+        const searchInput = menuForm.querySelector('input[name="search"]');
+        const categorySelect = menuForm.querySelector('select[name="category_id"]');
+
+        if (searchInput) {
+            if (searchInput.value) {
+                searchInput.focus();
+                const len = searchInput.value.length;
+                searchInput.setSelectionRange(len, len);
+            }
+
+            searchInput.addEventListener('input', () => {
+                clearTimeout(typingTimer);
+                typingTimer = setTimeout(() => menuForm.submit(), 500);
+            });
+        }
+
+        if (categorySelect) {
+            categorySelect.addEventListener('change', () => menuForm.submit());
+        }
+    }
+</script>
+@endpush

@@ -63,12 +63,12 @@
 
 {{-- Filter Periode & Metode Pembayaran --}}
 <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-    <form action="{{ route('admin.reports.index') }}" method="GET" class="row g-3 align-items-end">
-        <div class="col-md-3">
+    <form id="filterReportForm" action="{{ route('admin.reports.index') }}" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
             <label class="form-label small fw-semibold text-muted">Dari Tanggal</label>
             <input type="date" name="start_date" value="{{ request('start_date') }}" class="form-control rounded-3">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <label class="form-label small fw-semibold text-muted">Sampai Tanggal</label>
             <input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control rounded-3">
         </div>
@@ -80,11 +80,8 @@
                 <option value="qris" {{ request('payment_method') === 'qris' ? 'selected' : '' }}>QRIS</option>
             </select>
         </div>
-        <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn text-white fw-semibold px-4 rounded-3 flex-grow-1" style="background-color: #D97706;">
-                <i class="bi bi-funnel me-1"></i> Filter
-            </button>
-            <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-3">
+        <div class="col-md-1">
+            <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-3 w-100">
                 Reset
             </a>
         </div>
@@ -150,3 +147,14 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    const reportForm = document.getElementById('filterReportForm');
+    if (reportForm) {
+        reportForm.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('change', () => reportForm.submit());
+        });
+    }
+</script>
+@endpush

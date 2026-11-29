@@ -53,7 +53,7 @@
     <div class="card-cafe p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
             <h6 class="fw-bold mb-0 text-dark">Daftar Kategori Terdaftar</h6>
-            <form action="{{ route('admin.categories.index') }}" method="GET" class="d-flex gap-2" style="max-width: 320px; width: 100%;">
+            <form id="filterCategoryForm" action="{{ route('admin.categories.index') }}" method="GET" class="d-flex gap-2" style="max-width: 320px; width: 100%;">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
                     <input type="text" name="search" class="form-control border-start-0" placeholder="Cari nama kategori..." value="{{ $search }}">
@@ -115,3 +115,26 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    const categoryForm = document.getElementById('filterCategoryForm');
+    if (categoryForm) {
+        let typingTimer;
+        const searchInput = categoryForm.querySelector('input[name="search"]');
+
+        if (searchInput) {
+            if (searchInput.value) {
+                searchInput.focus();
+                const len = searchInput.value.length;
+                searchInput.setSelectionRange(len, len);
+            }
+
+            searchInput.addEventListener('input', () => {
+                clearTimeout(typingTimer);
+                typingTimer = setTimeout(() => categoryForm.submit(), 500);
+            });
+        }
+    }
+</script>
+@endpush

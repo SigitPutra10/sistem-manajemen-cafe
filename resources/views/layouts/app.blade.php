@@ -39,6 +39,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
+            flex-shrink: 0;
         }
         .nav-link-cafe {
             color: #64748B;
@@ -94,6 +95,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
         .icon-badge-green {
             width: 42px;
@@ -104,6 +106,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
         .table-cafe thead th {
             background-color: #F8FAFC;
@@ -124,10 +127,96 @@
     </style>
 </head>
 <body>
+
+<!-- Topbar Khusus Layar HP (< 768px) -->
+<header class="d-md-none bg-white border-bottom px-3 py-2 sticky-top d-flex align-items-center justify-content-between shadow-sm">
+    <div class="d-flex align-items-center gap-2">
+        <div class="brand-logo" style="width: 36px; height: 36px; font-size: 1.05rem;">
+            <i class="bi bi-cup-hot-fill"></i>
+        </div>
+        <span class="fw-bold fs-6 text-dark">CaféNusa.</span>
+    </div>
+    <button class="btn btn-outline-secondary btn-sm rounded-3 px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+        <i class="bi bi-list fs-4"></i>
+    </button>
+</header>
+
+<!-- Offcanvas Menu Laci Khusus Layar HP -->
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel" style="width: 270px;">
+    <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+            <div class="brand-logo" style="width: 38px; height: 38px;">
+                <i class="bi bi-cup-hot-fill"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-6 lh-1 text-dark">CaféNusa.</div>
+                <small class="text-muted" style="font-size: 0.7rem;">Smart Cafe & Business Cycle</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+        <div>
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('admin.dashboard') }}" class="nav-link-cafe {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Dashboard & Siklus</span>
+                </a>
+                <a href="{{ route('admin.categories.index') }}" class="nav-link-cafe {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori Menu</span>
+                </a>
+                <a href="{{ route('admin.menus.index') }}" class="nav-link-cafe {{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
+                    <i class="bi bi-cup-straw"></i>
+                    <span>Manajemen Menu</span>
+                </a>
+                <a href="{{ route('admin.users.index') }}" class="nav-link-cafe {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                    <i class="bi bi-people"></i>
+                    <span>Akun Kasir</span>
+                </a>
+                <a href="{{ route('admin.reports.index') }}" class="nav-link-cafe {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-arrow-down"></i>
+                    <span>Laporan & Export</span>
+                </a>
+            @endif
+
+            <a href="{{ route('kasir.dashboard') }}" class="nav-link-cafe {{ request()->routeIs('kasir.dashboard') ? 'active' : '' }}">
+                <i class="bi bi-shop"></i>
+                <span>Beranda Kasir</span>
+            </a>
+            <a href="{{ route('kasir.pos') }}" class="nav-link-cafe {{ request()->routeIs('kasir.pos', 'kasir.struk') ? 'active' : '' }}">
+                <i class="bi bi-receipt"></i>
+                <span>POS Transaksi</span>
+            </a>
+            <a href="{{ route('kasir.antrean') }}" class="nav-link-cafe {{ request()->routeIs('kasir.antrean') ? 'active' : '' }}">
+                <i class="bi bi-clock-history"></i>
+                <span>Antrean Pesanan</span>
+            </a>
+        </div>
+
+        <div class="pt-3 border-top">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="fw-semibold small text-dark">{{ auth()->user()->name }}</div>
+                    <span class="badge rounded-pill" style="background-color: #FEF3C7; color: #92400E; font-size: 0.7rem;">
+                        {{ strtoupper(auth()->user()->role) }}
+                    </span>
+                </div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-secondary rounded-3" title="Keluar">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="container-fluid">
     <div class="row">
-        <!-- Sidebar Putih Minimalis CaféNusa -->
-        <nav class="col-md-3 col-lg-2 sidebar p-4">
+        <!-- Sidebar Desktop & Tablet (>= 768px) -->
+        <nav class="d-none d-md-flex col-md-3 col-lg-2 sidebar p-4">
             <div>
                 <!-- Brand Header -->
                 <div class="d-flex align-items-center gap-3 mb-4 pb-2">
@@ -201,8 +290,8 @@
         </nav>
 
         <!-- Area Konten Utama -->
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 py-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <main class="col-12 col-md-9 ms-sm-auto col-lg-10 px-3 px-md-5 py-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                 <div>
                     <h3 class="fw-bold text-dark mb-1">@yield('header', 'Dashboard')</h3>
                     <p class="text-muted small mb-0">@yield('subheader', 'Pantau operasional dan siklus bisnis CaféNusa.')</p>
