@@ -89,7 +89,7 @@
                 <tbody>
                     @forelse ($menus as $index => $menu)
                         <tr class="menu-row"
-                            data-search="{{ strtolower(trim($menu->name . ' ' . ($menu->description ?? ''))) }}"
+                            data-search="{{ strtolower(trim($menu->name . ' ' . strip_tags($menu->description ?? ''))) }}"
                             data-category="{{ $menu->category_id }}">
                             <td class="row-number">{{ $index + 1 }}</td>
                             <td>
@@ -107,7 +107,9 @@
                             <td>
                                 <div class="fw-semibold text-dark">{{ $menu->name }}</div>
                                 @if ($menu->description)
-                                    <div class="text-muted small">{{ \Illuminate\Support\Str::limit($menu->description, 60) }}</div>
+                                    <div class="text-muted small mt-1">
+                                        {!! strip_tags($menu->description, '<p><br><b><strong><i><em><u><ul><ol><li>') !!}
+                                    </div>
                                 @endif
                             </td>
                             <td>

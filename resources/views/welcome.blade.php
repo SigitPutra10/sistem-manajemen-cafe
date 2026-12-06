@@ -97,6 +97,12 @@
             width: 100%;
             background-color: #FEF3C7;
         }
+        .menu-desc-html p {
+            margin-bottom: 0.35rem;
+        }
+        .menu-desc-html p:last-child {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>
@@ -261,9 +267,9 @@
                                     </span>
                                 </div>
                                 <h6 class="fw-bold text-dark mb-1">{{ $menu->name }}</h6>
-                                <p class="text-muted small mb-3 flex-grow-1">
-                                    {{ \Illuminate\Support\Str::limit($menu->description ?? 'Sajian segar khas CaféNusa.', 60) }}
-                                </p>
+                                <div class="text-muted small mb-3 flex-grow-1 menu-desc-html">
+                                    {!! strip_tags($menu->description, '<p><br><b><strong><i><em><u><ul><ol><li>') ?: 'Sajian segar khas CaféNusa.' !!}
+                                </div>
                                 <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                     <span class="fw-bold" style="color: #D97706;">
                                         Rp {{ number_format($menu->price, 0, ',', '.') }}

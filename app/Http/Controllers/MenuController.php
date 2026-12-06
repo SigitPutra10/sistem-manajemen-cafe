@@ -37,6 +37,7 @@ class MenuController extends Controller
         $validated = $request->validate([
             'category_id'  => ['required', 'exists:categories,id'],
             'name'         => ['required', 'string', 'max:120'],
+            'description'  => ['nullable', 'string'],
             'price'        => ['required', 'numeric', 'min:0'],
             'stock'        => ['required', 'integer', 'min:0'],
             'is_available' => ['nullable', 'boolean'],
@@ -51,6 +52,7 @@ class MenuController extends Controller
         Menu::create([
             'category_id'  => $validated['category_id'],
             'name'         => $validated['name'],
+            'description'  => $validated['description'] ?? null,
             'price'        => $validated['price'],
             'stock'        => $validated['stock'],
             'is_available' => $request->boolean('is_available'),
@@ -74,6 +76,7 @@ class MenuController extends Controller
         $validated = $request->validate([
             'category_id'  => ['required', 'exists:categories,id'],
             'name'         => ['required', 'string', 'max:120'],
+            'description'  => ['nullable', 'string'],
             'price'        => ['required', 'numeric', 'min:0'],
             'stock'        => ['required', 'integer', 'min:0'],
             'is_available' => ['nullable', 'boolean'],
@@ -91,6 +94,7 @@ class MenuController extends Controller
         $menu->update([
             'category_id'  => $validated['category_id'],
             'name'         => $validated['name'],
+            'description'  => $validated['description'] ?? null,
             'price'        => $validated['price'],
             'stock'        => $validated['stock'],
             'is_available' => $request->boolean('is_available'),

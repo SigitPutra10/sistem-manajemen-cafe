@@ -148,6 +148,23 @@
 
 @push('scripts')
 <script>
+tinymce.init({
+    selector: '#description',
+    license_key: 'gpl',
+    height: 220,
+    menubar: false,
+    statusbar: false, // <-- tambahkan baris ini untuk menghilangkan bilah "p" di bawah
+    plugins: 'lists link',
+    toolbar: 'undo redo | bold italic underline | bullist numlist | removeformat',
+    branding: false,
+    promotion: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            editor.save();
+        });
+    }
+});
+
 function previewCreateImage(event) {
     const file = event.target.files[0];
     const preview = document.getElementById('createImagePreview');
