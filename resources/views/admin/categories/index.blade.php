@@ -77,10 +77,16 @@
                 </thead>
                 <tbody>
                     @forelse($categories as $index => $category)
-                        <tr class="category-row" data-search="{{ strtolower(trim($category->name . ' ' . ($category->description ?? ''))) }}">
+                        <tr class="category-row" data-search="{{ strtolower(trim($category->name . ' ' . strip_tags($category->description ?? ''))) }}">
                             <td class="fw-medium text-muted row-number">{{ $index + 1 }}</td>
                             <td class="fw-semibold text-dark">{{ $category->name }}</td>
-                            <td class="text-muted">{{ $category->description ?: '-' }}</td>
+                            <td class="text-muted">
+                                @if($category->description)
+                                    {!! strip_tags($category->description, '<p><br><b><strong><i><em><u><ul><ol><li>') !!}
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td class="text-center">
                                 <span class="badge rounded-pill px-3 py-2 fw-medium" style="background-color: #FEF3C7; color: #92400E;">
                                     {{ $category->menus_count }} Menu

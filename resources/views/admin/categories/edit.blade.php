@@ -13,7 +13,7 @@
 
 @section('content')
     <div class="row">
-        <div class="col-lg-8 col-xl-6">
+        <div class="col-lg-10 col-xl-8">
             <div class="card-cafe p-4">
                 <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
                     @csrf
@@ -60,3 +60,24 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+tinymce.init({
+    selector: '#description',
+    license_key: 'gpl',
+    height: 220,
+    menubar: false,
+    statusbar: false,
+    plugins: 'lists link',
+    toolbar: 'undo redo | bold italic underline | bullist numlist | removeformat',
+    branding: false,
+    promotion: false,
+    setup: function (editor) {
+        editor.on('change', function () {
+            editor.save();
+        });
+    }
+});
+</script>
+@endpush

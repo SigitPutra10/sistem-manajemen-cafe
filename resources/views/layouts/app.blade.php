@@ -22,7 +22,10 @@
             color: #1E293B;
         }
         .sidebar {
-            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
             background-color: #FFFFFF;
             border-right: 1px solid var(--cafe-border);
             display: flex;
